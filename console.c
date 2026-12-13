@@ -6,6 +6,7 @@
 #include <string.h>
 
 /* 石の記号は背景が黒いターミナルを想定している。 */
+/* Stone symbols are intended for terminals with a black background. */
 static const char *const stone_marks[] = {[EMPTY] = " ", [BLACK] = "○", [WHITE] = "●"};
 
 static void writeBoard(const Board *board, const MoveList *moves)
@@ -19,6 +20,7 @@ static void writeBoard(const Board *board, const MoveList *moves)
     putchar('\n');
 
     /* 合法手の「.」は表示時だけ重ね、盤面には石と空きマスを保持する。 */
+    /* Overlay "." for legal moves only when displaying; keep stones and empty cells on the board. */
     for (int y = 0; y < BOARD_SIZE; y++) {
         printf("   %d ", y + 1);
         for (int x = 0; x < BOARD_SIZE; x++) {
@@ -51,6 +53,7 @@ static InputResult readToken(const char *prompt, char *token, size_t capacity)
     }
 
     /* 長すぎる入力も末尾まで読み、残りが次の入力に混ざるのを防ぐ。 */
+    /* Read excessively long input to the end to prevent remaining characters from affecting the next input. */
     size_t length = 0;
     bool valid = true;
     do {
@@ -165,6 +168,7 @@ bool consoleSetup(Player players[2], int *first_player)
     }
 
     /* 伏せ石を言い当てた側を黒（先手）にする。 */
+    /* Make the player who guessed the hidden stone's black side the first player (Black). */
     int first = guess == hidden_side ? guesser : 1 - guesser;
     players[first].color = BLACK;
     players[1 - first].color = WHITE;

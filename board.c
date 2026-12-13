@@ -7,6 +7,7 @@ void boardInit(Board *board)
     const int center = BOARD_SIZE / 2;
 
     /* 中央の4マスに斜めに同じ色を配置する。残りは EMPTY（0）。 */
+    /* Place matching colors diagonally in the central four squares. The rest are EMPTY (0). */
     *board = (Board){0};
     board->cells[center - 1][center - 1] = WHITE;
     board->cells[center - 1][center] = BLACK;
@@ -38,6 +39,7 @@ static int countFlips(const Board *board, int x, int y, Direction direction,
     y += direction.dy;
 
     /* 連続する相手の石のすぐ先に自分の石があれば、その列を返せる。 */
+    /* If a sequence of opponent stones is immediately followed by one's own stone, that line can be flipped. */
     while (isOnBoard(x, y) && board->cells[y][x] == opponent) {
         count++;
         x += direction.dx;
@@ -52,6 +54,7 @@ void boardFindMoves(const Board *board, Stone color, MoveList *moves)
     moves->count = 0;
 
     /* 候補を行優先で登録し、各候補に方向ごとの反転数を記録する。 */
+    /* Register candidates in row-major order and record the flip count for each direction. */
     for (int y = 0; y < BOARD_SIZE; y++) {
         for (int x = 0; x < BOARD_SIZE; x++) {
             if (board->cells[y][x] != EMPTY) {
@@ -77,6 +80,7 @@ void boardFindMoves(const Board *board, Stone color, MoveList *moves)
 void boardApplyMove(Board *board, const Move *move, Stone color)
 {
     /* 候補を作ったときの反転数を使い、各方向の終点を探し直さない。 */
+    /* Reuse flip counts recorded when the candidate was created instead of searching each direction's endpoint again. */
     board->cells[move->y][move->x] = color;
     for (int i = 0; i < DIRECTION_COUNT; i++) {
         int x = move->x;
